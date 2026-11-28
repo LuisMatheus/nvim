@@ -6,12 +6,12 @@ local function explore(split)
   local path = vim.fn.expand("%:p:h")
   if path == "" then path = vim.fn.getcwd() end
   if split then vim.cmd.vsplit() end
-  require("oil").open(path)
+  require("neo-tree.command").execute({ source = "filesystem", position = "current", dir = path })
 end
-map("n", "<leader><Tab>q", function() explore(false) end, { desc = "Open file explorer" })
-map("n", "<leader><Tab>Q", function() explore(true) end, { desc = "Open file explorer in split" })
-map("n", "<C-w><Space>", function() explore(true) end, { desc = "Open file explorer in split" })
-map("n", "<leader>w<Space>", function() explore(true) end, { desc = "Open file explorer in split" })
+map("n", "<leader><Tab>q", function() explore(false) end, { desc = "Open Neo-tree" })
+map("n", "<leader><Tab>Q", function() explore(true) end, { desc = "Open Neo-tree in split" })
+map("n", "<C-w><Space>", function() explore(true) end, { desc = "Open Neo-tree in split" })
+map("n", "<leader>w<Space>", function() explore(true) end, { desc = "Open Neo-tree in split" })
 map("n", "<leader>od", function() Snacks.terminal("lazydocker") end, { desc = "Lazydocker" })
 map("n", "<leader>nd", function() require("orgmode").action("agenda.prompt") end, { desc = "Org agenda" })
 map("n", "<leader>nD", function()
