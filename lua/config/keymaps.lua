@@ -12,6 +12,31 @@ map("n", "<leader><Tab>q", function() explore(false) end, { desc = "Open Neo-tre
 map("n", "<leader><Tab>Q", function() explore(true) end, { desc = "Open Neo-tree in split" })
 map("n", "<C-w><Space>", function() explore(true) end, { desc = "Open Neo-tree in split" })
 map("n", "<leader>w<Space>", function() explore(true) end, { desc = "Open Neo-tree in split" })
+
+map("x", "<leader>sg", function()
+  local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), {
+    type = vim.fn.mode(),
+    exclusive = vim.o.selection == "exclusive",
+  })
+  local selection = table.concat(lines, "\n")
+  if selection == "" then
+    return
+  end
+  local flags = { "--fixed-strings" }
+  if #lines > 1 then
+    flags[#flags + 1] = "--multiline"
+  end
+  vim.cmd.normal({ args = { vim.keycode("<Esc>") }, bang = true })
+  LazyVim.pick.open("grep_string", { search = selection, use_regex = true, additional_args = flags })
+end, { desc = "Grep selection in project" })
+
+map("x", "<leader>sv", function()
+  require("grug-far").with_visual_selection({
+    transient = true,
+    prefills = { paths = vim.fn.escape(LazyVim.root(), " ") },
+  })
+end, { desc = "Replace selection in project" })
+
 map("n", "<leader>od", function() Snacks.terminal("lazydocker") end, { desc = "Lazydocker" })
 map("n", "<leader>nd", function() require("orgmode").action("agenda.prompt") end, { desc = "Org agenda" })
 map("n", "<leader>nD", function()
