@@ -2,16 +2,6 @@ local map = vim.keymap.set
 map({ "n", "x" }, "d", '"_d', { desc = "Delete without yanking" })
 map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
-local function explore(split)
-  local path = vim.fn.expand("%:p:h")
-  if path == "" then path = vim.fn.getcwd() end
-  if split then vim.cmd.vsplit() end
-  require("neo-tree.command").execute({ source = "filesystem", position = "current", dir = path })
-end
-map("n", "<leader><Tab>q", function() explore(false) end, { desc = "Open Neo-tree" })
-map("n", "<leader><Tab>Q", function() explore(true) end, { desc = "Open Neo-tree in split" })
-map("n", "<C-w><Space>", function() explore(true) end, { desc = "Open Neo-tree in split" })
-map("n", "<leader>w<Space>", function() explore(true) end, { desc = "Open Neo-tree in split" })
 
 map("x", "<leader>sg", function()
   local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), {
