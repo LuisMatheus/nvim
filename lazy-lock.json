@@ -54,6 +54,7 @@
   "nvim-ts-autotag": { "branch": "main", "commit": "d7220b55e16ed3c04e88086256def5d282429493" },
   "oil.nvim": { "branch": "master", "commit": "d3733d933833a0e59b813ecec99341527adf0c28" },
   "one-small-step-for-vimkind": { "branch": "main", "commit": "1af6ffb9b5229a856e8090fa2f690e0931a5aace" },
+  "openapi-navigator.nvim": { "branch": "main", "commit": "2ea662105dd698343a1b6ff55a9a4904b01e373d" },
   "orgmode": { "branch": "master", "commit": "65eed3046dd599f20392bc8b1ec87e98f2eb492c" },
   "outline.nvim": { "branch": "main", "commit": "6f95d46ff1d128fd4e6ec77f660caec6ad40a122" },
   "persistence.nvim": { "branch": "main", "commit": "b20b2a7887bd39c1a356980b45e03250f3dce49c" },
