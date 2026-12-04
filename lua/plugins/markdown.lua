@@ -5,8 +5,14 @@ return {
       overrides = {
         filetype = {
           markdown = {
-            anti_conceal = { ignore = { link = { "n", "v", "V", "\22", "c" } } },
+            render_modes = { "n", "c", "t", "v", "V", "\22", "s", "S", "\19" },
+            anti_conceal = { enabled = false },
+            heading = {
+              icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
+              position = "inline",
+            },
             win_options = {
+              conceallevel = { default = 0, rendered = 3 },
               concealcursor = { default = "nvc", rendered = "nvc" },
             },
           },
